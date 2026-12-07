@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio | สุรพัศ สระทองโต๊ะ</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --sky: #6CABDD;        /* ฟ้าซิตี้ */
+      --sky-light: #A8D4F2;
+      --sky-pale: #EAF4FB;
+      --navy: #1C2C5B;       /* กรมท่า */
+      --navy-deep: #0F1A3A;
+      --white: #FFFFFF;
+      --gold: #F5C542;       /* สีเน้นเล็กน้อย */
+    }
+
+    * { font-family: 'Kanit', sans-serif; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--sky-pale); color: var(--navy); }
+
+    /* ---------- Navbar ---------- */
+    .navbar {
+      background: rgba(28, 44, 91, .92);
+      backdrop-filter: blur(8px);
+    }
+    .navbar-brand { font-weight: 700; color: #fff !important; letter-spacing: .5px; }
+    .navbar-brand span { color: var(--sky); }
+    .nav-link { color: rgba(255,255,255,.8) !important; font-weight: 400; }
+    .nav-link:hover, .nav-link.active { color: var(--sky) !important; }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 80% 20%, rgba(108,171,221,.35), transparent 45%),
+        radial-gradient(circle at 10% 90%, rgba(108,171,221,.2), transparent 40%),
+        linear-gradient(135deg, var(--navy-deep) 0%, var(--navy) 60%, #2a4a85 100%);
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+      padding-top: 80px;
+    }
+    .hero::after {
+      /* ลายทางเฉียงแบบเสื้อบอล */
+      content: "";
+      position: absolute; inset: 0;
+      background: repeating-linear-gradient(120deg, transparent 0 60px, rgba(255,255,255,.025) 60px 120px);
+      pointer-events: none;
+    }
+    .hero .badge-class {
+      background: var(--sky);
+      color: var(--navy);
+      font-weight: 600;
+      border-radius: 50px;
+      padding: .5rem 1.1rem;
+    }
+    .hero h1 { font-size: clamp(2.4rem, 6vw, 4.2rem); font-weight: 800; line-height: 1.1; }
+    .hero h1 .hl { color: var(--sky); }
+    .hero .lead { color: rgba(255,255,255,.8); font-weight: 300; }
+
+    .avatar-ring {
+      width: 300px; height: 300px;
+      border-radius: 50%;
+      padding: 8px;
+      background: conic-gradient(var(--sky), #fff, var(--sky), var(--navy), var(--sky));
+      margin: auto;
+      position: relative;
+      z-index: 1;
+    }
+    .avatar {
+      width: 100%; height: 100%;
+      border-radius: 50%;
+      background: linear-gradient(160deg, var(--sky-light), var(--sky));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 7rem; color: var(--navy);
+      border: 6px solid var(--navy);
+    }
+    .float-chip {
+      position: absolute;
+      background: #fff; color: var(--navy);
+      border-radius: 14px;
+      padding: .5rem .9rem;
+      font-weight: 500; font-size: .9rem;
+      box-shadow: 0 10px 30px rgba(0,0,0,.25);
+      z-index: 2;
+      animation: floaty 4s ease-in-out infinite;
+    }
+    .float-chip i { color: var(--sky); }
+    .chip-1 { top: 10%; left: -5%; }
+    .chip-2 { bottom: 12%; right: -6%; animation-delay: 1.5s; }
+    @keyframes floaty { 50% { transform: translateY(-10px); } }
+
+    .btn-sky {
+      background: var(--sky); color: var(--navy);
+      font-weight: 600; border: none; border-radius: 50px; padding: .75rem 1.8rem;
+    }
+    .btn-sky:hover { background: #fff; color: var(--navy); }
+    .btn-outline-light { border-radius: 50px; padding: .75rem 1.8rem; }
+
+    /* ---------- Section ---------- */
+    section { padding: 90px 0; }
+    .section-tag {
+      color: var(--sky); font-weight: 600; letter-spacing: 2px; text-transform: uppercase; font-size: .85rem;
+    }
+    .section-title { font-weight: 700; font-size: 2.3rem; color: var(--navy); }
+    .section-title::after {
+      content: ""; display: block; width: 70px; height: 5px;
+      background: var(--sky); border-radius: 5px; margin-top: .6rem;
+    }
+    .text-center .section-title::after { margin-left: auto; margin-right: auto; }
+
+    .card-city {
+      background: #fff;
+      border: none;
+      border-radius: 20px;
+      box-shadow: 0 8px 30px rgba(28,44,91,.08);
+      transition: transform .25s, box-shadow .25s;
+    }
+    .card-city:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(28,44,91,.15); }
+
+    /* ---------- About ---------- */
+    .info-list li { padding: .55rem 0; border-bottom: 1px dashed #d3e3f1; }
+    .info-list li:last-child { border-bottom: none; }
+    .info-list i { color: var(--sky); width: 26px; }
+
+    .stat-box {
+      background: var(--navy); color: #fff; border-radius: 18px; padding: 1.4rem; text-align: center;
+    }
+    .stat-box .num { font-size: 2.2rem; font-weight: 800; color: var(--sky); line-height: 1; }
+
+    /* ---------- Skills ---------- */
+    #skills { background: var(--navy); color: #fff; }
+    #skills .section-title { color: #fff; }
+    .instrument-card {
+      background: linear-gradient(160deg, rgba(108,171,221,.18), rgba(255,255,255,.04));
+      border: 1px solid rgba(108,171,221,.35);
+      border-radius: 22px; padding: 2rem; height: 100%;
+    }
+    .instrument-icon {
+      width: 70px; height: 70px; border-radius: 18px;
+      background: var(--sky); color: var(--navy);
+      display: flex; align-items: center; justify-content: center; font-size: 2rem;
+    }
+    .skill-row { margin-bottom: 1.1rem; }
+    .skill-row .d-flex { font-size: .95rem; }
+    .progress { height: 10px; background: rgba(255,255,255,.12); border-radius: 10px; }
+    .progress-bar { background: linear-gradient(90deg, var(--sky), #fff); border-radius: 10px; }
+    .tag {
+      display: inline-block; background: rgba(108,171,221,.2); color: var(--sky-light);
+      border-radius: 50px; padding: .25rem .8rem; font-size: .82rem; margin: .2rem .15rem;
+    }
+
+    /* ---------- Timeline ---------- */
+    .timeline { position: relative; padding-left: 2rem; }
+    .timeline::before {
+      content: ""; position: absolute; left: 8px; top: 0; bottom: 0; width: 4px;
+      background: linear-gradient(var(--sky), var(--navy)); border-radius: 4px;
+    }
+    .tl-item { position: relative; margin-bottom: 1.6rem; }
+    .tl-item::before {
+      content: ""; position: absolute; left: -2rem; top: 1.3rem;
+      width: 20px; height: 20px; border-radius: 50%;
+      background: #fff; border: 5px solid var(--sky);
+    }
+    .tl-year {
+      display: inline-block; background: var(--navy); color: var(--sky);
+      font-weight: 600; border-radius: 8px; padding: .1rem .6rem; font-size: .85rem;
+    }
+    .medal { font-size: 1.8rem; }
+    .medal.gold { color: var(--gold); }
+    .medal.silver { color: #9fb3c8; }
+    .medal.sky { color: var(--sky); }
+
+    /* ---------- Works ---------- */
+    .work-thumb {
+      height: 190px; border-radius: 20px 20px 0 0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 4rem; color: #fff; position: relative;
+    }
+    .work-thumb .play {
+      position: absolute; bottom: 14px; right: 14px;
+      width: 46px; height: 46px; border-radius: 50%;
+      background: #fff; color: var(--navy); font-size: 1.4rem;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .bg-a { background: linear-gradient(135deg, var(--navy), var(--sky)); }
+    .bg-b { background: linear-gradient(135deg, var(--sky), var(--sky-light)); }
+    .bg-c { background: linear-gradient(135deg, var(--navy-deep), var(--navy)); }
+    .badge-type { background: var(--sky-pale); color: var(--navy); font-weight: 500; }
+
+    /* ---------- Dream ---------- */
+    .dream {
+      background:
+        linear-gradient(135deg, rgba(108,171,221,.95), rgba(28,44,91,.95)),
+        repeating-linear-gradient(45deg, #fff 0 2px, transparent 2px 20px);
+      color: #fff; border-radius: 30px; padding: 3.5rem;
+    }
+    .dream h2 { font-weight: 800; }
+    .goal-step {
+      background: rgba(255,255,255,.12); border-radius: 18px; padding: 1.3rem; height: 100%;
+      border: 1px solid rgba(255,255,255,.25);
+    }
+    .goal-step .n {
+      width: 40px; height: 40px; border-radius: 50%; background: #fff; color: var(--navy);
+      font-weight: 700; display: flex; align-items: center; justify-content: center; margin-bottom: .6rem;
+    }
+
+    /* ---------- Quote ---------- */
+    .quote-card { border-left: 6px solid var(--sky); }
+
+    /* ---------- Contact / Footer ---------- */
+    footer { background: var(--navy-deep); color: rgba(255,255,255,.7); }
+    .social a {
+      width: 46px; height: 46px; border-radius: 50%;
+      display: inline-flex; align-items: center; justify-content: center;
+      background: rgba(108,171,221,.18); color: var(--sky); font-size: 1.2rem;
+      margin: 0 .25rem; transition: .2s; text-decoration: none;
+    }
+    .social a:hover { background: var(--sky); color: var(--navy); }
+
+    @media (max-width: 991px) {
+      .avatar-ring { width: 240px; height: 240px; margin-top: 3rem; }
+      .avatar { font-size: 5.5rem; }
+      .chip-1 { left: 0; } .chip-2 { right: 0; }
+      .dream { padding: 2rem; }
+    }
+  </style>
+</head>
+<body data-bs-spy="scroll" data-bs-target="#mainNav" data-bs-offset="80">
+
+  <!-- ===== Navbar ===== -->
+  <nav id="mainNav" class="navbar navbar-expand-lg navbar-dark fixed-top py-3">
+    <div class="container">
+      <a class="navbar-brand" href="#home"><i class="bi bi-music-note-beamed"></i> Surapat<span>.</span></a>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto gap-lg-2">
+          <li class="nav-item"><a class="nav-link" href="#about">เกี่ยวกับฉัน</a></li>
+          <li class="nav-item"><a class="nav-link" href="#skills">ทักษะดนตรี</a></li>
+          <li class="nav-item"><a class="nav-link" href="#awards">ผลงาน & รางวัล</a></li>
+          <li class="nav-item"><a class="nav-link" href="#works">การแสดง</a></li>
+          <li class="nav-item"><a class="nav-link" href="#dream">เป้าหมาย</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">ติดต่อ</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== Hero ===== -->
+  <header id="home" class="hero d-flex align-items-center">
+    <div class="container position-relative" style="z-index:1">
+      <div class="row align-items-center">
+        <div class="col-lg-7">
+          <span class="badge-class d-inline-block mb-3"><i class="bi bi-mortarboard-fill"></i> นักเรียนชั้นมัธยมศึกษาปีที่ 2</span>
+          <h1 class="mb-3">สุรพัศ <span class="hl">สระทองโต๊ะ</span></h1>
+          <p class="fs-4 fw-semibold mb-2"><i class="bi bi-music-note-beamed"></i> มือกีตาร์ &nbsp;·&nbsp; <i class="bi bi-vinyl-fill"></i> มือกลอง</p>
+          <p class="lead mb-4">
+            หลงใหลในเสียงดนตรีตั้งแต่อายุ 8 ขวบ ฝึกกีตาร์และกลองทุกวัน
+            ใฝ่ฝันจะได้เรียนต่อด้าน <strong class="text-white">ดนตรีสากล</strong>
+            และเป็นนักดนตรีอาชีพที่สร้างแรงบันดาลใจให้คนรุ่นใหม่
+          </p>
+          <div class="d-flex flex-wrap gap-3">
+            <a href="#works" class="btn btn-sky"><i class="bi bi-play-circle-fill me-1"></i> ดูผลงานการแสดง</a>
+            <a href="#contact" class="btn btn-outline-light"><i class="bi bi-envelope me-1"></i> ติดต่อ</a>
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <div class="position-relative" style="max-width:340px;margin:auto">
+            <div class="avatar-ring">
+              <div class="avatar"><i class="bi bi-person-fill"></i></div>
+            </div>
+            <div class="float-chip chip-1"><i class="bi bi-trophy-fill"></i> แชมป์วงดนตรีโรงเรียน</div>
+            <div class="float-chip chip-2"><i class="bi bi-headphones"></i> ฝึกซ้อม 2 ชม./วัน</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== About ===== -->
+  <section id="about">
+    <div class="container">
+      <div class="row g-5 align-items-center">
+        <div class="col-lg-6">
+          <p class="section-tag mb-1">About Me</p>
+          <h2 class="section-title mb-4">เกี่ยวกับฉัน</h2>
+          <p class="fs-5">
+            สวัสดีครับ ผมชื่อ <strong>สุรพัศ สระทองโต๊ะ</strong> ชื่อเล่น <strong>"ภัส"</strong>
+            ตอนนี้เรียนอยู่ชั้น ม.2 ผมชอบดนตรีทุกแนว โดยเฉพาะ Rock, Pop และ Funk
+          </p>
+          <p class="text-secondary">
+            ผมเริ่มจากการตีกลองตามเพลงที่ชอบด้วยถังน้ำในบ้าน จนคุณพ่อซื้อกลองชุดแรกให้ตอนอายุ 9 ขวบ
+            หลังจากนั้นก็เริ่มหัดกีตาร์เพิ่ม เพราะอยากแต่งเพลงเองได้ นอกจากดนตรีแล้วผมยังเป็นแฟนบอลตัวยง
+            ชอบดูฟุตบอลพรีเมียร์ลีกกับเพื่อน ๆ ในวันหยุดครับ ⚽
+          </p>
+          <div class="row g-3 mt-2">
+            <div class="col-4"><div class="stat-box"><div class="num">5+</div><small>ปีที่เล่นดนตรี</small></div></div>
+            <div class="col-4"><div class="stat-box"><div class="num">12</div><small>เวทีที่ขึ้นแสดง</small></div></div>
+            <div class="col-4"><div class="stat-box"><div class="num">6</div><small>รางวัล</small></div></div>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="card card-city p-4">
+            <h5 class="fw-bold mb-3"><i class="bi bi-person-vcard text-info"></i> ข้อมูลส่วนตัว</h5>
+            <ul class="list-unstyled info-list mb-0">
+              <li><i class="bi bi-person"></i> <strong>ชื่อ-สกุล:</strong> ด.ช.สุรพัศ สระทองโต๊ะ</li>
+              <li><i class="bi bi-emoji-smile"></i> <strong>ชื่อเล่น:</strong> ภัส</li>
+              <li><i class="bi bi-calendar-heart"></i> <strong>วันเกิด:</strong> 14 กุมภาพันธ์ 2556 (อายุ 13 ปี)</li>
+              <li><i class="bi bi-building"></i> <strong>โรงเรียน:</strong> โรงเรียนตัวอย่างวิทยา</li>
+              <li><i class="bi bi-book"></i> <strong>ระดับชั้น:</strong> มัธยมศึกษาปีที่ 2/1</li>
+              <li><i class="bi bi-star"></i> <strong>เกรดเฉลี่ย:</strong> 3.52 (ดนตรี 4.00)</li>
+              <li><i class="bi bi-heart"></i> <strong>งานอดิเรก:</strong> แต่งเพลง, ดูฟุตบอล, ตัดต่อวิดีโอ</li>
+              <li><i class="bi bi-music-note-list"></i> <strong>ศิลปินที่ชอบ:</strong> John Mayer, Bodyslam, Travis Barker</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Skills ===== -->
+  <section id="skills">
+    <div class="container">
+      <div class="text-center mb-5">
+        <p class="section-tag mb-1">Music Skills</p>
+        <h2 class="section-title">ทักษะดนตรี</h2>
+      </div>
+      <div class="row g-4">
+        <!-- Guitar -->
+        <div class="col-lg-6">
+          <div class="instrument-card">
+            <div class="d-flex align-items-center gap-3 mb-4">
+              <div class="instrument-icon"><i class="bi bi-music-note-beamed"></i></div>
+              <div>
+                <h3 class="fw-bold mb-0">กีตาร์</h3>
+                <small class="text-info">Acoustic & Electric · 4 ปี</small>
+              </div>
+            </div>
+            <div class="skill-row">
+              <div class="d-flex justify-content-between"><span>คอร์ดและการเปลี่ยนคอร์ด</span><span>90%</span></div>
+              <div class="progress"><div class="progress-bar" style="width:90%"></div></div>
+            </div>
+            <div class="skill-row">
+              <div class="d-flex justify-content-between"><span>Fingerstyle</span><span>75%</span></div>
+              <div class="progress"><div class="progress-bar" style="width:75%"></div></div>
+            </div>
+            <div class="skill-row">
+              <div class="d-flex justify-content-between"><span>Lead / Solo (Pentatonic, Blues)</span><span>80%</span></div>
+              <div class="progress"><div class="progress-bar" style="width:80%"></div></div>
+            </div>
+            <div class="skill-row">
+              <div class="d-flex justify-content-between"><span>อ่านโน้ต / TAB</span><span>70%</span></div>
+              <div class="progress"><div class="progress-bar" style="width:70%"></div></div>
+            </div>
+            <div class="mt-3">
+              <span class="tag">Rock</span><span class="tag">Pop</span><span class="tag">Blues</span>
+              <span class="tag">Fingerstyle</span><span class="tag">Grade 4 (Rockschool)</span>
+            </div>
+          </div>
+        </div>
+        <!-- Drums -->
+        <div class="col-lg-6">
+          <div class="instrument-card">
+            <div class="d-flex align-items-center gap-3 mb-4">
+              <div class="instrument-icon"><i class="bi bi-vinyl-fill"></i></div>
+              <div>
+                <h3 class="fw-bold mb-0">กลองชุด</h3>
+                <small class="text-info">Drum Kit · 5 ปี</small>
+              </div>
+            </div>
+            <div class="skill-row">
+              <div class="d-flex justify-content-between"><span>Groove & Timing</span><span>92%</span></div>
+              <div class="progress"><div class="progress-bar" style="width:92%"></div></div>
+            </div>
+            <div class="skill-row">
+              <div class="d-flex justify-content-between"><span>Fill-in และ Rudiments</span><span>85%</span></div>
+              <div class="progress"><div class="progress-bar" style="width:85%"></div></div>
+            </div>
+            <div class="skill-row">
+              <div class="d-flex justify-content-between"><span>Double Bass Pedal</span><span>65%</span></div>
+              <div class="progress"><div class="progress-bar" style="width:65%"></div></div>
+            </div>
+            <div class="skill-row">
+              <div class="d-flex justify-content-between"><span>เล่นกับวง / Click Track</span><span>88%</span></div>
+              <div class="progress"><div class="progress-bar" style="width:88%"></div></div>
+            </div>
+            <div class="mt-3">
+              <span class="tag">Rock</span><span class="tag">Funk</span><span class="tag">Pop Punk</span>
+              <span class="tag">Marching Band</span><span class="tag">Grade 5 (Trinity)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-3 mt-4 text-center">
+        <div class="col-6 col-md-3"><div class="p-3 rounded-4" style="background:rgba(108,171,221,.15)"><i class="bi bi-ear fs-2 text-info"></i><div class="mt-1">แกะเพลงด้วยหู</div></div></div>
+        <div class="col-6 col-md-3"><div class="p-3 rounded-4" style="background:rgba(108,171,221,.15)"><i class="bi bi-pencil-square fs-2 text-info"></i><div class="mt-1">แต่งเพลงเบื้องต้น</div></div></div>
+        <div class="col-6 col-md-3"><div class="p-3 rounded-4" style="background:rgba(108,171,221,.15)"><i class="bi bi-sliders fs-2 text-info"></i><div class="mt-1">อัดเสียงด้วย GarageBand</div></div></div>
+        <div class="col-6 col-md-3"><div class="p-3 rounded-4" style="background:rgba(108,171,221,.15)"><i class="bi bi-people-fill fs-2 text-info"></i><div class="mt-1">ทำงานเป็นทีมในวง</div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Awards / Timeline ===== -->
+  <section id="awards">
+    <div class="container">
+      <div class="row g-5">
+        <div class="col-lg-5">
+          <p class="section-tag mb-1">Achievements</p>
+          <h2 class="section-title mb-4">ผลงาน & รางวัล</h2>
+          <p class="text-secondary">
+            ทุกเวทีคือบทเรียน ทั้งการเตรียมตัว การซ้อมกับเพื่อนร่วมวง และการควบคุมความตื่นเต้น
+            ช่วยให้ผมเติบโตทั้งในฐานะนักดนตรีและในฐานะคนหนึ่งคน
+          </p>
+          <div class="card card-city p-4 mt-4 quote-card">
+            <i class="bi bi-quote fs-1 text-info lh-1"></i>
+            <p class="fst-italic mb-2">"ภัสมีจังหวะที่แม่นยำมากสำหรับเด็กวัยนี้ และที่สำคัญคือเขาฟังเพื่อนร่วมวงเสมอ"</p>
+            <small class="fw-semibold">— ครูสมชาย ใจดี, ครูดนตรีสากล</small>
+          </div>
+        </div>
+        <div class="col-lg-7">
+          <div class="timeline">
+            <div class="tl-item">
+              <div class="card card-city p-3 d-flex flex-row gap-3 align-items-center">
+                <i class="bi bi-trophy-fill medal gold"></i>
+                <div>
+                  <span class="tl-year">2569</span>
+                  <h6 class="fw-bold mt-1 mb-0">ชนะเลิศ ประกวดวงดนตรีสตริงระดับเขตพื้นที่</h6>
+                  <small class="text-secondary">ตำแหน่งมือกลอง · วง "Sky Blue Riot"</small>
+                </div>
+              </div>
+            </div>
+            <div class="tl-item">
+              <div class="card card-city p-3 d-flex flex-row gap-3 align-items-center">
+                <i class="bi bi-award-fill medal gold"></i>
+                <div>
+                  <span class="tl-year">2569</span>
+                  <h6 class="fw-bold mt-1 mb-0">เหรียญทอง เดี่ยวกีตาร์ งานศิลปหัตถกรรมนักเรียน</h6>
+                  <small class="text-secondary">ระดับ ม.1–ม.3</small>
+                </div>
+              </div>
+            </div>
+            <div class="tl-item">
+              <div class="card card-city p-3 d-flex flex-row gap-3 align-items-center">
+                <i class="bi bi-trophy-fill medal silver"></i>
+                <div>
+                  <span class="tl-year">2568</span>
+                  <h6 class="fw-bold mt-1 mb-0">รองชนะเลิศอันดับ 1 Drum Battle Junior</h6>
+                  <small class="text-secondary">งานมหกรรมดนตรีเยาวชน</small>
+                </div>
+              </div>
+            </div>
+            <div class="tl-item">
+              <div class="card card-city p-3 d-flex flex-row gap-3 align-items-center">
+                <i class="bi bi-patch-check-fill medal sky"></i>
+                <div>
+                  <span class="tl-year">2568</span>
+                  <h6 class="fw-bold mt-1 mb-0">สอบผ่าน Trinity Drum Kit Grade 5 (Merit)</h6>
+                  <small class="text-secondary">Trinity College London</small>
+                </div>
+              </div>
+            </div>
+            <div class="tl-item mb-0">
+              <div class="card card-city p-3 d-flex flex-row gap-3 align-items-center">
+                <i class="bi bi-star-fill medal sky"></i>
+                <div>
+                  <span class="tl-year">2567</span>
+                  <h6 class="fw-bold mt-1 mb-0">นักเรียนดีเด่นด้านดนตรี ประจำปีการศึกษา</h6>
+                  <small class="text-secondary">มือกลองวงโยธวาทิตโรงเรียน</small>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Works ===== -->
+  <section id="works" class="pt-0">
+    <div class="container">
+      <div class="text-center mb-5">
+        <p class="section-tag mb-1">Performances</p>
+        <h2 class="section-title">ผลงานการแสดง</h2>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-4">
+          <div class="card card-city h-100">
+            <div class="work-thumb bg-a"><i class="bi bi-vinyl-fill"></i><span class="play"><i class="bi bi-play-fill"></i></span></div>
+            <div class="card-body p-4">
+              <span class="badge badge-type mb-2">กลอง · Live</span>
+              <h5 class="fw-bold">Drum Cover — "Blue Moon Rising"</h5>
+              <p class="text-secondary small mb-0">โชว์ตีกลองโซโล่ 4 นาที ในงานวันวิชาการของโรงเรียน ผู้ชมกว่า 500 คน</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="card card-city h-100">
+            <div class="work-thumb bg-b"><i class="bi bi-music-note-beamed"></i><span class="play"><i class="bi bi-play-fill"></i></span></div>
+            <div class="card-body p-4">
+              <span class="badge badge-type mb-2">กีตาร์ · Original</span>
+              <h5 class="fw-bold">เพลงแต่งเอง — "ฟ้าหลังฝน"</h5>
+              <p class="text-secondary small mb-0">เพลงแรกที่แต่งเองทั้งเนื้อร้องและทำนอง อัดเสียงด้วย GarageBand ที่บ้าน</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="card card-city h-100">
+            <div class="work-thumb bg-c"><i class="bi bi-people-fill"></i><span class="play"><i class="bi bi-play-fill"></i></span></div>
+            <div class="card-body p-4">
+              <span class="badge badge-type mb-2">วงดนตรี · ประกวด</span>
+              <h5 class="fw-bold">Sky Blue Riot — รอบชิงชนะเลิศ</h5>
+              <p class="text-secondary small mb-0">การแสดงที่คว้าแชมป์ระดับเขตพื้นที่ เล่น 2 เพลง ในตำแหน่งมือกลอง</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="card card-city h-100">
+            <div class="work-thumb bg-b"><i class="bi bi-soundwave"></i><span class="play"><i class="bi bi-play-fill"></i></span></div>
+            <div class="card-body p-4">
+              <span class="badge badge-type mb-2">กีตาร์ · Acoustic</span>
+              <h5 class="fw-bold">Fingerstyle Medley</h5>
+              <p class="text-secondary small mb-0">รวมเพลงฮิต 3 เพลงในเวอร์ชัน fingerstyle เล่นในกิจกรรมดนตรีในสวน</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="card card-city h-100">
+            <div class="work-thumb bg-c"><i class="bi bi-flag-fill"></i><span class="play"><i class="bi bi-play-fill"></i></span></div>
+            <div class="card-body p-4">
+              <span class="badge badge-type mb-2">วงโยธวาทิต</span>
+              <h5 class="fw-bold">Marching Band — กีฬาสีโรงเรียน</h5>
+              <p class="text-secondary small mb-0">ตำแหน่ง Snare Drum นำขบวนพาเหรดในพิธีเปิดการแข่งขันกีฬาสี</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="card card-city h-100">
+            <div class="work-thumb bg-a"><i class="bi bi-camera-video-fill"></i><span class="play"><i class="bi bi-play-fill"></i></span></div>
+            <div class="card-body p-4">
+              <span class="badge badge-type mb-2">YouTube · Cover</span>
+              <h5 class="fw-bold">ช่อง "ภัส Plays"</h5>
+              <p class="text-secondary small mb-0">คลิป cover กีตาร์และกลอง 20+ คลิป มีผู้ติดตาม 1,200 คน</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Dream ===== -->
+  <section id="dream" class="pt-0">
+    <div class="container">
+      <div class="dream">
+        <div class="row g-4 align-items-center mb-4">
+          <div class="col-lg-7">
+            <p class="text-uppercase fw-semibold mb-1" style="letter-spacing:2px">My Dream</p>
+            <h2 class="display-6">อยากเรียนต่อด้าน<br>"ดนตรีสากล"</h2>
+          </div>
+          <div class="col-lg-5">
+            <p class="mb-0 opacity-75">
+              ผมอยากเข้าใจทฤษฎีดนตรีให้ลึกขึ้น ได้เล่นกับนักดนตรีเก่ง ๆ
+              และวันหนึ่งอยากเป็นนักดนตรีอาชีพที่มีวงของตัวเอง พร้อมสอนดนตรีให้น้อง ๆ
+            </p>
+          </div>
+        </div>
+        <div class="row g-3">
+          <div class="col-md-6 col-lg-3">
+            <div class="goal-step"><div class="n">1</div><h6 class="fw-bold">ม.2–ม.3</h6><small>สอบ Trinity Grade 6 ทั้งกีตาร์และกลอง ฝึกทฤษฎีดนตรีเพิ่ม</small></div>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <div class="goal-step"><div class="n">2</div><h6 class="fw-bold">ม.4–ม.6</h6><small>เรียนสายศิลป์-ดนตรี เข้าร่วมค่ายดนตรีและการประกวดระดับประเทศ</small></div>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <div class="goal-step"><div class="n">3</div><h6 class="fw-bold">มหาวิทยาลัย</h6><small>สอบเข้าคณะดุริยางคศิลป์ / วิทยาลัยดนตรี เอกดนตรีสากล</small></div>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <div class="goal-step"><div class="n">4</div><h6 class="fw-bold">อนาคต</h6><small>นักดนตรีอาชีพ โปรดิวเซอร์ และครูสอนดนตรี</small></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Contact ===== -->
+  <section id="contact" class="pt-0">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-8">
+          <div class="card card-city p-4 p-md-5 text-center">
+            <p class="section-tag mb-1">Contact</p>
+            <h2 class="section-title mb-3">ติดต่อ</h2>
+            <p class="text-secondary">สนใจชวนไปเล่นดนตรี หรืออยากคุยเรื่องดนตรีกัน ติดต่อผ่านผู้ปกครองหรือคุณครูได้เลยครับ</p>
+            <div class="row g-3 my-3 text-start">
+              <div class="col-md-6"><div class="p-3 rounded-4" style="background:var(--sky-pale)"><i class="bi bi-envelope-fill text-info me-2"></i> surapat.music@example.com</div></div>
+              <div class="col-md-6"><div class="p-3 rounded-4" style="background:var(--sky-pale)"><i class="bi bi-telephone-fill text-info me-2"></i> 08x-xxx-xxxx (ผู้ปกครอง)</div></div>
+            </div>
+            <div class="social mt-2">
+              <a href="#" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+              <a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+              <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+              <a href="#" aria-label="TikTok"><i class="bi bi-tiktok"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="py-4 text-center">
+    <div class="container">
+      <small>© 2569 สุรพัศ สระทองโต๊ะ · Portfolio นักเรียน ม.2 · <i class="bi bi-music-note"></i> Made with Sky Blue 💙</small>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // ปิดเมนูมือถือเมื่อกดลิงก์
+    document.querySelectorAll('#navMenu .nav-link').forEach(l =>
+      l.addEventListener('click', () => {
+        const m = bootstrap.Collapse.getInstance(document.getElementById('navMenu'));
+        if (m) m.hide();
+      })
+    );
+  </script>
+</body>
+</html>
