@@ -1,7 +1,8 @@
 <!DOCTYPE html>
-<html lang="th">
+<html lang="th" data-bs-theme="dark">
 <head>
   <meta charset="UTF-8">
+  <meta name="theme-color" content="#0A0A0B">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Portfolio | สุรพัศ สระทองโต๊ะ</title>
 
@@ -11,148 +12,128 @@
 
   <style>
     :root {
-      --sky: #6CABDD;        /* ฟ้าซิตี้ */
-      --sky-light: #A8D4F2;
-      --sky-pale: #EAF4FB;
-      --navy: #1C2C5B;       /* กรมท่า */
-      --navy-deep: #0F1A3A;
-      --white: #FFFFFF;
-      --gold: #F5C542;       /* สีเน้นเล็กน้อย */
+      --red: #E10600;        /* แดงหลัก */
+      --red-bright: #FF3B30;
+      --red-deep: #8B0000;
+      --black: #0A0A0B;      /* พื้นหลัง */
+      --surface: #141416;    /* การ์ด */
+      --surface-2: #1C1C1F;
+      --line: rgba(255,255,255,.08);
+      --text: #F2F2F3;
+      --muted: #A3A3AA;
+      --soft: rgba(225,6,0,.12);
+      --gold: #F5C542;
     }
 
     * { font-family: 'Kanit', sans-serif; }
     html { scroll-behavior: smooth; }
-    body { background: var(--sky-pale); color: var(--navy); }
+    body { background: var(--black); color: var(--text); }
+    .text-secondary { color: var(--muted) !important; }
+    .text-red { color: var(--red-bright) !important; }
 
     /* ---------- Navbar ---------- */
-    .navbar {
-      background: rgba(28, 44, 91, .92);
-      backdrop-filter: blur(8px);
-    }
+    .navbar { background: rgba(10,10,11,.88); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
     .navbar-brand { font-weight: 700; color: #fff !important; letter-spacing: .5px; }
-    .navbar-brand span { color: var(--sky); }
-    .nav-link { color: rgba(255,255,255,.8) !important; font-weight: 400; }
-    .nav-link:hover, .nav-link.active { color: var(--sky) !important; }
+    .navbar-brand span, .navbar-brand i { color: var(--red); }
+    .nav-link { color: rgba(255,255,255,.75) !important; }
+    .nav-link:hover, .nav-link.active { color: var(--red-bright) !important; }
 
     /* ---------- Hero ---------- */
     .hero {
       min-height: 100vh;
       background:
-        radial-gradient(circle at 80% 20%, rgba(108,171,221,.35), transparent 45%),
-        radial-gradient(circle at 10% 90%, rgba(108,171,221,.2), transparent 40%),
-        linear-gradient(135deg, var(--navy-deep) 0%, var(--navy) 60%, #2a4a85 100%);
-      color: #fff;
-      position: relative;
-      overflow: hidden;
-      padding-top: 80px;
+        radial-gradient(circle at 80% 25%, rgba(225,6,0,.45), transparent 45%),
+        radial-gradient(circle at 5% 95%, rgba(139,0,0,.5), transparent 40%),
+        linear-gradient(160deg, #000 0%, #120203 55%, #1d0405 100%);
+      color: #fff; position: relative; overflow: hidden; padding-top: 80px;
     }
     .hero::after {
-      /* ลายทางเฉียงแบบเสื้อบอล */
-      content: "";
-      position: absolute; inset: 0;
-      background: repeating-linear-gradient(120deg, transparent 0 60px, rgba(255,255,255,.025) 60px 120px);
+      content: ""; position: absolute; inset: 0;
+      background: repeating-linear-gradient(120deg, transparent 0 60px, rgba(255,255,255,.02) 60px 120px);
       pointer-events: none;
     }
     .hero .badge-class {
-      background: var(--sky);
-      color: var(--navy);
-      font-weight: 600;
-      border-radius: 50px;
-      padding: .5rem 1.1rem;
+      background: var(--red); color: #fff; font-weight: 600;
+      border-radius: 50px; padding: .5rem 1.1rem;
     }
     .hero h1 { font-size: clamp(2.4rem, 6vw, 4.2rem); font-weight: 800; line-height: 1.1; }
-    .hero h1 .hl { color: var(--sky); }
-    .hero .lead { color: rgba(255,255,255,.8); font-weight: 300; }
+    .hero h1 .hl { color: var(--red); text-shadow: 0 0 30px rgba(225,6,0,.5); }
+    .hero .lead { color: rgba(255,255,255,.75); font-weight: 300; }
 
     .avatar-ring {
-      width: 300px; height: 300px;
-      border-radius: 50%;
-      padding: 8px;
-      background: conic-gradient(var(--sky), #fff, var(--sky), var(--navy), var(--sky));
-      margin: auto;
-      position: relative;
-      z-index: 1;
+      width: 300px; height: 300px; border-radius: 50%; padding: 8px;
+      background: conic-gradient(var(--red), #000, var(--red-bright), var(--red-deep), var(--red));
+      margin: auto; position: relative; z-index: 1;
+      box-shadow: 0 0 60px rgba(225,6,0,.45);
     }
     .avatar {
-      width: 100%; height: 100%;
-      border-radius: 50%;
-      background: linear-gradient(160deg, var(--sky-light), var(--sky));
+      width: 100%; height: 100%; border-radius: 50%;
+      background: linear-gradient(160deg, #2a2a2e, #0d0d0f);
       display: flex; align-items: center; justify-content: center;
-      font-size: 7rem; color: var(--navy);
-      border: 6px solid var(--navy);
+      font-size: 7rem; color: var(--red); border: 6px solid #000;
     }
     .float-chip {
-      position: absolute;
-      background: #fff; color: var(--navy);
-      border-radius: 14px;
-      padding: .5rem .9rem;
-      font-weight: 500; font-size: .9rem;
-      box-shadow: 0 10px 30px rgba(0,0,0,.25);
-      z-index: 2;
+      position: absolute; background: var(--surface-2); color: #fff;
+      border: 1px solid rgba(225,6,0,.5); border-radius: 14px;
+      padding: .5rem .9rem; font-weight: 500; font-size: .9rem;
+      box-shadow: 0 10px 30px rgba(0,0,0,.6); z-index: 2;
       animation: floaty 4s ease-in-out infinite;
     }
-    .float-chip i { color: var(--sky); }
+    .float-chip i { color: var(--red-bright); }
     .chip-1 { top: 10%; left: -5%; }
     .chip-2 { bottom: 12%; right: -6%; animation-delay: 1.5s; }
     @keyframes floaty { 50% { transform: translateY(-10px); } }
 
     .btn-sky {
-      background: var(--sky); color: var(--navy);
-      font-weight: 600; border: none; border-radius: 50px; padding: .75rem 1.8rem;
+      background: var(--red); color: #fff; font-weight: 600; border: none;
+      border-radius: 50px; padding: .75rem 1.8rem; box-shadow: 0 8px 24px rgba(225,6,0,.35);
     }
-    .btn-sky:hover { background: #fff; color: var(--navy); }
+    .btn-sky:hover { background: var(--red-bright); color: #fff; }
     .btn-outline-light { border-radius: 50px; padding: .75rem 1.8rem; }
 
     /* ---------- Section ---------- */
     section { padding: 90px 0; }
-    .section-tag {
-      color: var(--sky); font-weight: 600; letter-spacing: 2px; text-transform: uppercase; font-size: .85rem;
-    }
-    .section-title { font-weight: 700; font-size: 2.3rem; color: var(--navy); }
+    .section-tag { color: var(--red-bright); font-weight: 600; letter-spacing: 2px; text-transform: uppercase; font-size: .85rem; }
+    .section-title { font-weight: 700; font-size: 2.3rem; color: #fff; }
     .section-title::after {
       content: ""; display: block; width: 70px; height: 5px;
-      background: var(--sky); border-radius: 5px; margin-top: .6rem;
+      background: var(--red); border-radius: 5px; margin-top: .6rem;
     }
     .text-center .section-title::after { margin-left: auto; margin-right: auto; }
 
     .card-city {
-      background: #fff;
-      border: none;
-      border-radius: 20px;
-      box-shadow: 0 8px 30px rgba(28,44,91,.08);
-      transition: transform .25s, box-shadow .25s;
+      background: var(--surface); color: var(--text);
+      border: 1px solid var(--line); border-radius: 20px;
+      transition: transform .25s, box-shadow .25s, border-color .25s;
     }
-    .card-city:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(28,44,91,.15); }
+    .card-city:hover { transform: translateY(-6px); border-color: rgba(225,6,0,.55); box-shadow: 0 16px 40px rgba(225,6,0,.18); }
 
     /* ---------- About ---------- */
-    .info-list li { padding: .55rem 0; border-bottom: 1px dashed #d3e3f1; }
+    .info-list li { padding: .55rem 0; border-bottom: 1px dashed var(--line); }
     .info-list li:last-child { border-bottom: none; }
-    .info-list i { color: var(--sky); width: 26px; }
-
+    .info-list i { color: var(--red-bright); width: 26px; }
     .stat-box {
-      background: var(--navy); color: #fff; border-radius: 18px; padding: 1.4rem; text-align: center;
+      background: linear-gradient(160deg, var(--surface-2), #000);
+      border: 1px solid rgba(225,6,0,.35); color: #fff; border-radius: 18px; padding: 1.4rem; text-align: center;
     }
-    .stat-box .num { font-size: 2.2rem; font-weight: 800; color: var(--sky); line-height: 1; }
+    .stat-box .num { font-size: 2.2rem; font-weight: 800; color: var(--red); line-height: 1; }
 
     /* ---------- Skills ---------- */
-    #skills { background: var(--navy); color: #fff; }
-    #skills .section-title { color: #fff; }
+    #skills { background: linear-gradient(180deg, #000, #140203); }
     .instrument-card {
-      background: linear-gradient(160deg, rgba(108,171,221,.18), rgba(255,255,255,.04));
-      border: 1px solid rgba(108,171,221,.35);
-      border-radius: 22px; padding: 2rem; height: 100%;
+      background: linear-gradient(160deg, rgba(225,6,0,.14), rgba(255,255,255,.02));
+      border: 1px solid rgba(225,6,0,.35); border-radius: 22px; padding: 2rem; height: 100%;
     }
     .instrument-icon {
-      width: 70px; height: 70px; border-radius: 18px;
-      background: var(--sky); color: var(--navy);
+      width: 70px; height: 70px; border-radius: 18px; background: var(--red); color: #fff;
       display: flex; align-items: center; justify-content: center; font-size: 2rem;
     }
     .skill-row { margin-bottom: 1.1rem; }
     .skill-row .d-flex { font-size: .95rem; }
-    .progress { height: 10px; background: rgba(255,255,255,.12); border-radius: 10px; }
-    .progress-bar { background: linear-gradient(90deg, var(--sky), #fff); border-radius: 10px; }
+    .progress { height: 10px; background: rgba(255,255,255,.08); border-radius: 10px; }
+    .progress-bar { background: linear-gradient(90deg, var(--red-deep), var(--red-bright)); border-radius: 10px; }
     .tag {
-      display: inline-block; background: rgba(108,171,221,.2); color: var(--sky-light);
+      display: inline-block; background: var(--soft); color: #ff8a84;
       border-radius: 50px; padding: .25rem .8rem; font-size: .82rem; margin: .2rem .15rem;
     }
 
@@ -160,22 +141,21 @@
     .timeline { position: relative; padding-left: 2rem; }
     .timeline::before {
       content: ""; position: absolute; left: 8px; top: 0; bottom: 0; width: 4px;
-      background: linear-gradient(var(--sky), var(--navy)); border-radius: 4px;
+      background: linear-gradient(var(--red), var(--red-deep)); border-radius: 4px;
     }
     .tl-item { position: relative; margin-bottom: 1.6rem; }
     .tl-item::before {
-      content: ""; position: absolute; left: -2rem; top: 1.3rem;
-      width: 20px; height: 20px; border-radius: 50%;
-      background: #fff; border: 5px solid var(--sky);
+      content: ""; position: absolute; left: -2rem; top: 1.3rem; width: 20px; height: 20px;
+      border-radius: 50%; background: #000; border: 5px solid var(--red);
     }
     .tl-year {
-      display: inline-block; background: var(--navy); color: var(--sky);
+      display: inline-block; background: var(--red); color: #fff;
       font-weight: 600; border-radius: 8px; padding: .1rem .6rem; font-size: .85rem;
     }
     .medal { font-size: 1.8rem; }
     .medal.gold { color: var(--gold); }
-    .medal.silver { color: #9fb3c8; }
-    .medal.sky { color: var(--sky); }
+    .medal.silver { color: #c0c4cc; }
+    .medal.sky { color: var(--red-bright); }
 
     /* ---------- Works ---------- */
     .work-thumb {
@@ -184,45 +164,43 @@
       font-size: 4rem; color: #fff; position: relative;
     }
     .work-thumb .play {
-      position: absolute; bottom: 14px; right: 14px;
-      width: 46px; height: 46px; border-radius: 50%;
-      background: #fff; color: var(--navy); font-size: 1.4rem;
+      position: absolute; bottom: 14px; right: 14px; width: 46px; height: 46px; border-radius: 50%;
+      background: var(--red); color: #fff; font-size: 1.4rem;
       display: flex; align-items: center; justify-content: center;
     }
-    .bg-a { background: linear-gradient(135deg, var(--navy), var(--sky)); }
-    .bg-b { background: linear-gradient(135deg, var(--sky), var(--sky-light)); }
-    .bg-c { background: linear-gradient(135deg, var(--navy-deep), var(--navy)); }
-    .badge-type { background: var(--sky-pale); color: var(--navy); font-weight: 500; }
+    .bg-a { background: linear-gradient(135deg, #000, var(--red)); }
+    .bg-b { background: linear-gradient(135deg, var(--red-deep), var(--red-bright)); }
+    .bg-c { background: linear-gradient(135deg, #1c1c1f, #3a0a0a); }
+    .bg-c .play { background: #fff; color: #000; }
+    .badge-type { background: var(--soft); color: #ff8a84; font-weight: 500; }
 
     /* ---------- Dream ---------- */
     .dream {
-      background:
-        linear-gradient(135deg, rgba(108,171,221,.95), rgba(28,44,91,.95)),
-        repeating-linear-gradient(45deg, #fff 0 2px, transparent 2px 20px);
+      background: linear-gradient(135deg, var(--red) 0%, var(--red-deep) 55%, #1a0203 100%);
       color: #fff; border-radius: 30px; padding: 3.5rem;
+      box-shadow: 0 20px 60px rgba(225,6,0,.25);
     }
     .dream h2 { font-weight: 800; }
     .goal-step {
-      background: rgba(255,255,255,.12); border-radius: 18px; padding: 1.3rem; height: 100%;
-      border: 1px solid rgba(255,255,255,.25);
+      background: rgba(0,0,0,.3); border-radius: 18px; padding: 1.3rem; height: 100%;
+      border: 1px solid rgba(255,255,255,.18);
     }
     .goal-step .n {
-      width: 40px; height: 40px; border-radius: 50%; background: #fff; color: var(--navy);
+      width: 40px; height: 40px; border-radius: 50%; background: #fff; color: var(--red-deep);
       font-weight: 700; display: flex; align-items: center; justify-content: center; margin-bottom: .6rem;
     }
 
-    /* ---------- Quote ---------- */
-    .quote-card { border-left: 6px solid var(--sky); }
+    .quote-card { border-left: 6px solid var(--red) !important; }
 
-    /* ---------- Contact / Footer ---------- */
-    footer { background: var(--navy-deep); color: rgba(255,255,255,.7); }
+    /* ---------- Footer ---------- */
+    footer { background: #000; color: var(--muted); border-top: 1px solid var(--line); }
     .social a {
       width: 46px; height: 46px; border-radius: 50%;
       display: inline-flex; align-items: center; justify-content: center;
-      background: rgba(108,171,221,.18); color: var(--sky); font-size: 1.2rem;
+      background: var(--soft); color: var(--red-bright); font-size: 1.2rem;
       margin: 0 .25rem; transition: .2s; text-decoration: none;
     }
-    .social a:hover { background: var(--sky); color: var(--navy); }
+    .social a:hover { background: var(--red); color: #fff; }
 
     @media (max-width: 991px) {
       .avatar-ring { width: 240px; height: 240px; margin-top: 3rem; }
@@ -309,7 +287,7 @@
         </div>
         <div class="col-lg-6">
           <div class="card card-city p-4">
-            <h5 class="fw-bold mb-3"><i class="bi bi-person-vcard text-info"></i> ข้อมูลส่วนตัว</h5>
+            <h5 class="fw-bold mb-3"><i class="bi bi-person-vcard text-red"></i> ข้อมูลส่วนตัว</h5>
             <ul class="list-unstyled info-list mb-0">
               <li><i class="bi bi-person"></i> <strong>ชื่อ-สกุล:</strong> ด.ช.สุรพัศ สระทองโต๊ะ</li>
               <li><i class="bi bi-emoji-smile"></i> <strong>ชื่อเล่น:</strong> ภัส</li>
@@ -341,7 +319,7 @@
               <div class="instrument-icon"><i class="bi bi-music-note-beamed"></i></div>
               <div>
                 <h3 class="fw-bold mb-0">กีตาร์</h3>
-                <small class="text-info">Acoustic & Electric · 4 ปี</small>
+                <small class="text-red">Acoustic & Electric · 4 ปี</small>
               </div>
             </div>
             <div class="skill-row">
@@ -373,7 +351,7 @@
               <div class="instrument-icon"><i class="bi bi-vinyl-fill"></i></div>
               <div>
                 <h3 class="fw-bold mb-0">กลองชุด</h3>
-                <small class="text-info">Drum Kit · 5 ปี</small>
+                <small class="text-red">Drum Kit · 5 ปี</small>
               </div>
             </div>
             <div class="skill-row">
@@ -401,10 +379,10 @@
       </div>
 
       <div class="row g-3 mt-4 text-center">
-        <div class="col-6 col-md-3"><div class="p-3 rounded-4" style="background:rgba(108,171,221,.15)"><i class="bi bi-ear fs-2 text-info"></i><div class="mt-1">แกะเพลงด้วยหู</div></div></div>
-        <div class="col-6 col-md-3"><div class="p-3 rounded-4" style="background:rgba(108,171,221,.15)"><i class="bi bi-pencil-square fs-2 text-info"></i><div class="mt-1">แต่งเพลงเบื้องต้น</div></div></div>
-        <div class="col-6 col-md-3"><div class="p-3 rounded-4" style="background:rgba(108,171,221,.15)"><i class="bi bi-sliders fs-2 text-info"></i><div class="mt-1">อัดเสียงด้วย GarageBand</div></div></div>
-        <div class="col-6 col-md-3"><div class="p-3 rounded-4" style="background:rgba(108,171,221,.15)"><i class="bi bi-people-fill fs-2 text-info"></i><div class="mt-1">ทำงานเป็นทีมในวง</div></div></div>
+        <div class="col-6 col-md-3"><div class="p-3 rounded-4" style="background:var(--soft)"><i class="bi bi-ear fs-2 text-red"></i><div class="mt-1">แกะเพลงด้วยหู</div></div></div>
+        <div class="col-6 col-md-3"><div class="p-3 rounded-4" style="background:var(--soft)"><i class="bi bi-pencil-square fs-2 text-red"></i><div class="mt-1">แต่งเพลงเบื้องต้น</div></div></div>
+        <div class="col-6 col-md-3"><div class="p-3 rounded-4" style="background:var(--soft)"><i class="bi bi-sliders fs-2 text-red"></i><div class="mt-1">อัดเสียงด้วย GarageBand</div></div></div>
+        <div class="col-6 col-md-3"><div class="p-3 rounded-4" style="background:var(--soft)"><i class="bi bi-people-fill fs-2 text-red"></i><div class="mt-1">ทำงานเป็นทีมในวง</div></div></div>
       </div>
     </div>
   </section>
@@ -421,7 +399,7 @@
             ช่วยให้ผมเติบโตทั้งในฐานะนักดนตรีและในฐานะคนหนึ่งคน
           </p>
           <div class="card card-city p-4 mt-4 quote-card">
-            <i class="bi bi-quote fs-1 text-info lh-1"></i>
+            <i class="bi bi-quote fs-1 text-red lh-1"></i>
             <p class="fst-italic mb-2">"ภัสมีจังหวะที่แม่นยำมากสำหรับเด็กวัยนี้ และที่สำคัญคือเขาฟังเพื่อนร่วมวงเสมอ"</p>
             <small class="fw-semibold">— ครูสมชาย ใจดี, ครูดนตรีสากล</small>
           </div>
@@ -600,8 +578,8 @@
             <h2 class="section-title mb-3">ติดต่อ</h2>
             <p class="text-secondary">สนใจชวนไปเล่นดนตรี หรืออยากคุยเรื่องดนตรีกัน ติดต่อผ่านผู้ปกครองหรือคุณครูได้เลยครับ</p>
             <div class="row g-3 my-3 text-start">
-              <div class="col-md-6"><div class="p-3 rounded-4" style="background:var(--sky-pale)"><i class="bi bi-envelope-fill text-info me-2"></i> surapat.music@example.com</div></div>
-              <div class="col-md-6"><div class="p-3 rounded-4" style="background:var(--sky-pale)"><i class="bi bi-telephone-fill text-info me-2"></i> 08x-xxx-xxxx (ผู้ปกครอง)</div></div>
+              <div class="col-md-6"><div class="p-3 rounded-4" style="background:var(--surface-2)"><i class="bi bi-envelope-fill text-red me-2"></i> surapat.music@example.com</div></div>
+              <div class="col-md-6"><div class="p-3 rounded-4" style="background:var(--surface-2)"><i class="bi bi-telephone-fill text-red me-2"></i> 08x-xxx-xxxx (ผู้ปกครอง)</div></div>
             </div>
             <div class="social mt-2">
               <a href="#" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
@@ -617,7 +595,7 @@
 
   <footer class="py-4 text-center">
     <div class="container">
-      <small>© 2569 สุรพัศ สระทองโต๊ะ · Portfolio นักเรียน ม.2 · <i class="bi bi-music-note"></i> Made with Sky Blue 💙</small>
+      <small>© 2569 สุรพัศ สระทองโต๊ะ · Portfolio นักเรียน ม.2 · <i class="bi bi-music-note"></i> Made with 🔥 Red & Black</small>
     </div>
   </footer>
 
